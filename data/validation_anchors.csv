@@ -1,0 +1,11 @@
+anchor_id,check_description,published_value,published_unit,publisher,extracted_value,tolerance,source_file,notes,abs_diff,status
+A1_CC_2024_TOTAL,"Canal cordon 2024, total people inbound",192563.0,persons,"NTA news release, 26 May 2025",192563.0,0.0,data/processed/canal_cordon_persons.csv,Exact match,0.0,PASS
+A2_CC_2024_SUST_NTA,"Canal cordon 2024, sustainable mode share (NTA definition, incl. taxi)",74.1,%,"NTA news release, 26 May 2025",74.054,0.1,data/processed/canal_cordon_persons.csv,Excl. taxi = 72.95%,0.046,PASS
+A3_CC_2023_SUST_NTA,"Canal cordon 2023, sustainable mode share (NTA definition, incl. taxi)",73.8,%,"NTA news release, 26 May 2025",73.789,0.1,data/processed/canal_cordon_persons.csv,Excl. taxi = 72.67%,0.011,PASS
+A4_CC_2006_SUST_NTA,"Canal cordon 2006, sustainable mode share (NTA definition, incl. taxi)",60.7,%,"NTA news release, 26 May 2025",60.683,0.1,data/processed/canal_cordon_persons.csv,Excl. taxi = 59.98%,0.017,PASS
+A5a_CC_2023_PT,"Canal cordon 2023, public transport share",58.3,%,Canal Cordon Report 2023,58.332,0.1,data/processed/canal_cordon_persons.csv,Bus + Rail + Luas,0.032,PASS
+A5b_CC_2019_PT,"Canal cordon 2019, public transport share",53.5,%,Canal Cordon Report 2023,53.533,0.1,data/processed/canal_cordon_persons.csv,Bus + Rail + Luas,0.033,PASS
+A6_CC_2022_CYCLISTS,"Canal cordon 2022, cyclists",9486.0,persons,Canal Cordon Report 2022,9486.0,0.0,data/processed/canal_cordon_persons.csv,Exact match,0.0,PASS
+A7_DUBLINBIKES_2025,"Dublin bike share journeys, 2025",1972739.0,journeys,"CSO Transport Hub, June 2026 (TOA08)",1972739.0,0.0,data/processed/cso_dublinbikes_annual.csv,Exact match from TOA08,0.0,PASS
+A8_DUBLIN_BUS_2025,"Dublin Bus journeys, 2025",164.0,million journeys,NTA PSO Performance Annual Report 2025,164.0,1.0,data/processed/nta_pso_operators_2024_2025.csv,Dublin Bus alone = 164.0M (excl. Go-Ahead 25.9M; Table 2A Dublin City Bus combined = 187.7M),0.0,PASS
+A9_LUAS_2024,"Luas journeys, 2024",54.0,million journeys,NTA Annual Report 2024 / PSO Bulletin,54.0,0.5,data/processed/nta_pso_dublin_annual.csv,"NTA PSO = 54.0M; CSO TOA11 exact = 54.228M (54,227,599)",0.0,PASS

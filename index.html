@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Sustainable Travel Changed Across Dublin (2006–2025)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="edition-bar">
+        <span>Dublin Sustainable Mobility Monograph · 2006–2025</span>
+        <span>Study Areas A1–A4 · Offline Self-Contained Edition</span>
+      </div>
+      <div class="masthead-body">
+        <h1>How Sustainable Travel Changed Across Dublin (2006–2025)</h1>
+        <p class="header-lead">
+          Triangulating central Canal Cordon counts (<strong>A1</strong>), continuous bike counters &amp; Dublinbikes (<strong>A2</strong>),
+          County Dublin Census journeys across 322 Electoral Divisions (<strong>A3</strong>), and regional rail/bus boardings (<strong>A3/A4</strong>).
+          Zero cookies, zero third-party trackers, zero external requests.
+        </p>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Section navigation">
+      <div class="container top-nav-inner">
+        <a href="#headline-section">Headline Figures</a>
+        <a href="#map-section">Electoral Division Atlas</a>
+        <a href="#cordon-section">City Centre Time Slider (2006–2025)</a>
+        <a href="#transit-section">Rail, Bus &amp; Counters</a>
+        <a href="#triangulation-section">Agreement &amp; Divergence</a>
+        <a href="#methods-section">Methods &amp; Validation</a>
+        <a href="#data-footer">Data &amp; Licences</a>
+      </div>
+    </nav>
+  </header>
+
+  <noscript>
+    <div class="noscript-banner" role="region" aria-label="Static fallback">
+      <h2>JavaScript is disabled — Static Study Figures &amp; Data Links</h2>
+      <p>
+        The interactive map and time slider require JavaScript, which is not enabled in your browser.
+        All underlying study datasets remain downloadable below, and key peer-checked figures from the study appear here:
+      </p>
+      <ul>
+        <li><strong>Canal Cordon (A1, excl. taxi):</strong> 60.0% sustainable in 2006 → 73.1% in 2025 (+13.2 pp; NTA incl. taxi: 60.7% → 74.7%).</li>
+        <li><strong>County Dublin Census (A3, excl. WFH):</strong> 47.5% in 2011 → 49.9% in 2016 → 50.5% in 2022 (+3.1 pp across 322 Electoral Divisions).</li>
+        <li><strong>NTA PSO Dublin Transit:</strong> 173.8M boardings in 2013 → 243.2M in 2019 → 289.8M in 2025 (+19.2% above 2019).</li>
+        <li><strong>Direct files:</strong> <a href="data/dublin_ed_trends.csv">ED Trends CSV</a>, <a href="data/dublin_eds.geojson">ED GeoJSON</a>, <a href="data/trends_and_meta.json">Trends JSON</a>.</li>
+      </ul>
+      <div class="fallback-grid">
+        <figure><img src="fallback/F1.png" alt="Canal Cordon Sustainable Mode Share 2006-2025" /><figcaption>Canal Cordon AM-Peak Mode Share (2006–2025)</figcaption></figure>
+        <figure><img src="fallback/F5.png" alt="Electoral Division Sustainable Share 2022" /><figcaption>Census 2022 Electoral Division Mode Shares (322 EDs)</figcaption></figure>
+        <figure><img src="fallback/F6.png" alt="Electoral Division Change 2011-2022" /><figcaption>Census 2011–2022 Percentage-Point Change</figcaption></figure>
+        <figure><img src="fallback/F12.png" alt="Multi-Source Triangulation Matrix" /><figcaption>Cross-Source Direction &amp; Recovery Matrix</figcaption></figure>
+      </div>
+    </div>
+  </noscript>
+
+  <main id="main-content" class="container">
+    <!-- 1. Editorial Key Figures Ledger -->
+    <section id="headline-section" class="section" aria-labelledby="headline-heading">
+      <div class="section-header">
+        <h2 id="headline-heading">Headline Findings Across Distinct Study Areas</h2>
+        <p>Every figure states its area boundary and denominator explicitly; peak city-centre counts cannot be equated directly with county-wide Census commutes.</p>
+      </div>
+      <div id="kpi-grid" class="kpi-ledger" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Interactive Map & Area Folio -->
+    <section id="map-section" class="section" aria-labelledby="map-heading">
+      <div class="section-header">
+        <h2 id="map-heading">Where Travel Changed: County Dublin Electoral Divisions (322 EDs)</h2>
+        <p>Default view displays <strong>2011–2022 sustainable travel change (pp, excl. WFH)</strong>. Click any Electoral Division or greenway cycle counter marker to inspect its 3-point Census trajectory or counter index.</p>
+      </div>
+
+      <div class="map-controls" role="region" aria-label="Map controls">
+        <fieldset class="control-group">
+          <legend>Time Period (Discrete Censuses)</legend>
+          <div class="btn-row" id="time-buttons">
+            <button type="button" class="pill-btn" data-period="chg_11_22" aria-pressed="true">2011–2022 Change (pp)</button>
+            <button type="button" class="pill-btn" data-period="chg_16_22" aria-pressed="false">2016–2022 Change (pp)</button>
+            <button type="button" class="pill-btn" data-period="y2022" aria-pressed="false">2022 Level</button>
+            <button type="button" class="pill-btn" data-period="y2016" aria-pressed="false">2016 Level</button>
+            <button type="button" class="pill-btn" data-period="y2011" aria-pressed="false">2011 Level</button>
+          </div>
+        </fieldset>
+
+        <div class="control-group">
+          <label class="control-label" for="mode-select">Travel Mode</label>
+          <select id="mode-select" class="control-select">
+            <option value="sust" selected>Sustainable (Walk + Cycle + PT)</option>
+            <option value="active">Active Travel (Walk + Cycle)</option>
+            <option value="pt">Public Transport (Bus + Rail/Tram)</option>
+            <option value="walk">Walking (On Foot)</option>
+            <option value="cycle">Cycling (Bicycle)</option>
+            <option value="bus">Bus / Minibus / Coach</option>
+            <option value="rail">Rail / DART / Luas</option>
+            <option value="car">Car Driver</option>
+          </select>
+        </div>
+
+        <fieldset class="control-group">
+          <legend>Spatial Lens</legend>
+          <div class="btn-row" id="layer-buttons">
+            <button type="button" class="pill-btn" data-layer="choropleth" aria-pressed="true">Choropleth</button>
+            <button type="button" class="pill-btn" data-layer="lisa" aria-pressed="false">LISA Clusters</button>
+            <button type="button" class="pill-btn" data-layer="gi" aria-pressed="false">Gi* Hotspots</button>
+            <button type="button" class="pill-btn" data-layer="skater" aria-pressed="false">SKATER Typology</button>
+          </div>
+        </fieldset>
+
+        <div class="control-group">
+          <span class="control-label">Overlays &amp; Find ED</span>
+          <div class="btn-row">
+            <label class="check-pill"><input type="checkbox" id="toggle-counters" checked /> 7 Cycle Counters</label>
+            <label class="check-pill"><input type="checkbox" id="toggle-la" checked /> Council Borders</label>
+            <label class="check-pill"><input type="checkbox" id="toggle-labels" checked /> Labels</label>
+            <select id="ed-jump-select" class="control-select" aria-label="Jump to Electoral Division">
+              <option value="">Jump to ED (322)…</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="census-note-strip" role="note">
+        Census ED data reflect three discrete snapshots (<strong>2011</strong>, <strong>2016</strong>, <strong>2022</strong>); 2022 traveller shares exclude 9.4% work-from-home.
+      </div>
+
+      <div class="map-grid">
+        <div class="map-wrap">
+          <div id="dublin-map" role="region" aria-label="Interactive choropleth map of Dublin Electoral Divisions"></div>
+          <div id="map-legend" class="map-legend" aria-live="polite"></div>
+        </div>
+
+        <aside class="inspector-panel" aria-labelledby="inspector-title">
+          <div class="inspector-header">
+            <h3 id="inspector-title" class="inspector-title">Select an Electoral Division</h3>
+            <div id="inspector-meta" class="inspector-meta">Click any ED polygon or choose from the jump list.</div>
+          </div>
+
+          <dl id="inspector-stats" class="ledger-rows"></dl>
+
+          <div>
+            <div class="small-text muted"><strong>3-Point Census Trajectory (2011 → 2016 → 2022, excl. WFH)</strong></div>
+            <svg id="ed-sparkline" class="svg-box" viewBox="0 0 360 155" role="img" aria-label="Selected area 3-point Census trajectory chart"></svg>
+          </div>
+
+          <div id="inspector-breakdown" class="small-text"></div>
+
+          <div style="border-top: 1px solid var(--rule); padding-top: 0.75rem;">
+            <div class="small-text"><strong>DCC Continuous Cycle Counter (<span id="counter-name-label">Grove Road Totem</span>)</strong></div>
+            <div class="btn-row" style="margin: 0.4rem 0;">
+              <select id="counter-select" class="control-select" aria-label="Select cycle counter site"></select>
+            </div>
+            <svg id="counter-sparkline" class="svg-box" viewBox="0 0 360 115" role="img" aria-label="Cycle counter valid-day annual index sparkline"></svg>
+            <p id="counter-note" class="small-text muted" style="margin: 0.25rem 0 0;"></p>
+          </div>
+        </aside>
+      </div>
+
+      <details class="ed-drawer">
+        <summary>Browse &amp; Sort All 322 Electoral Divisions (Keyboard Accessible Data Table)</summary>
+        <div class="btn-row" style="margin: 0.75rem 0;">
+          <label for="table-search" class="control-label">Filter EDs:</label>
+          <input id="table-search" type="search" class="control-input" placeholder="Type ED or Local Authority…" />
+          <select id="table-la-filter" class="control-select" aria-label="Filter table by Local Authority">
+            <option value="ALL">All Local Authorities (322)</option>
+            <option value="DUBLIN CITY">Dublin City (162)</option>
+            <option value="DUN LAOGHAIRE-RATHDOWN">Dún Laoghaire–Rathdown</option>
+            <option value="FINGAL">Fingal</option>
+            <option value="SOUTH DUBLIN">South Dublin</option>
+          </select>
+        </div>
+        <div class="table-wrap" style="max-height: 340px;" tabindex="0" role="region" aria-label="Sortable 322 Electoral Divisions data table">
+          <table id="ed-data-table">
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn" data-col="name">Electoral Division <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 1.5l3 3M3 7.5 6 10.5l3-3"/></svg></button></th>
+                <th><button type="button" class="sort-btn" data-col="la">Local Authority <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 1.5l3 3M3 7.5 6 10.5l3-3"/></svg></button></th>
+                <th><button type="button" class="sort-btn" data-col="su11">2011 % <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 1.5l3 3M3 7.5 6 10.5l3-3"/></svg></button></th>
+                <th><button type="button" class="sort-btn" data-col="su16">2016 % <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 1.5l3 3M3 7.5 6 10.5l3-3"/></svg></button></th>
+                <th><button type="button" class="sort-btn" data-col="su22">2022 % <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 1.5l3 3M3 7.5 6 10.5l3-3"/></svg></button></th>
+                <th><button type="button" class="sort-btn" data-col="d_su_11_22">2011–22 pp <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 1.5l3 3M3 7.5 6 10.5l3-3"/></svg></button></th>
+                <th><button type="button" class="sort-btn" data-col="d22">2022 Travellers <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 1.5l3 3M3 7.5 6 10.5l3-3"/></svg></button></th>
+                <th><button type="button" class="sort-btn" data-col="sk">SKATER Region <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 1.5l3 3M3 7.5 6 10.5l3-3"/></svg></button></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. City Centre Time Slider & Canal Cordon (2006-2025) -->
+    <section id="cordon-section" class="section" aria-labelledby="cordon-heading">
+      <div class="section-header">
+        <h2 id="cordon-heading">City-Centre Canal Cordon Over Time (2006–2025 Annual Slider)</h2>
+        <p>
+          Inbound person crossings at <strong>33 Canal Cordon sites</strong> (November weekday 07:00–10:00, study area <strong>A1</strong>).
+          Scrub the annual time slider to inspect year-by-year shifts and compare against NTA's taxi-inclusive definition.
+          <em>No A1 cordon polygon is drawn on the map because no official shapefile was issued in the study dataset; O'Connell Bridge marks its central axis.</em>
+        </p>
+      </div>
+
+      <div class="timeline-shell">
+        <div class="slider-bar" role="region" aria-label="Annual timeline controls 2006 to 2025">
+          <div class="year-badge-lg" id="slider-year-display" aria-live="polite">2025</div>
+          <div class="slider-wrap">
+            <label for="cordon-year-slider" class="control-label">Select Observation Year (2006–2025)</label>
+            <input id="cordon-year-slider" type="range" min="2006" max="2025" step="1" value="2025" />
+            <div class="slider-ticks" aria-hidden="true">
+              <span>2006</span><span>2010</span><span>2015</span><span>2019</span><span>2020*</span><span>2022</span><span>2025</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="slider-play-btn" class="pill-btn" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="4,2.5 13,8 4,13.5" fill="currentColor" stroke="none"/></svg>
+              <span>Play 2006–2025</span>
+            </button>
+            <button type="button" class="pill-btn milestone-btn" data-year="2006">2006</button>
+            <button type="button" class="pill-btn milestone-btn" data-year="2019">2019</button>
+            <button type="button" class="pill-btn milestone-btn" data-year="2020">2020*</button>
+            <button type="button" class="pill-btn milestone-btn" data-year="2025">2025</button>
+            <label class="check-pill">
+              <input type="checkbox" id="taxi-toggle" checked /> Show NTA Incl.-Taxi Series
+            </label>
+          </div>
+        </div>
+
+        <div class="cordon-layout">
+          <div class="cordon-chart-col">
+            <svg id="cordon-chart" class="svg-box" viewBox="0 0 760 360" role="img" aria-label="Canal Cordon sustainable and mode share chart 2006 to 2025"></svg>
+            <p class="small-text muted prose-measure" style="margin: 0.55rem 0 0;">
+              *<strong>2020 Public Transport: No Data.</strong> COVID-19 lockdown survey did not count inbound bus, DART, or Luas passengers across the cordon; only car, taxi, walking, cycling, goods, and motorbike crossings were recorded (59,645 non-PT crossings).
+            </p>
+          </div>
+          <div id="slider-readout" class="cordon-readout-col"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Supporting Regional Transit & Cycling Counter Panels -->
+    <section id="transit-section" class="section" aria-labelledby="transit-heading">
+      <div class="section-header">
+        <h2 id="transit-heading">Regional Transit Rebound vs City-Centre &amp; Greenway Cycling</h2>
+        <p>Why national and regional operator counts surged beyond 2019 while AM-peak city-centre cycling and Dublinbikes stayed lower.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="folio">
+          <h3 style="margin-top: 0; font-family: var(--font-serif); font-size: 1.2rem;">NTA PSO Dublin Public Transport Boardings (2013–2025)</h3>
+          <p class="small-text muted prose-measure">All-day, all-week journeys across Dublin City Bus, Commuter Bus, DART/Rail, and Luas (<strong>173.8M → 289.8M</strong>, +19.2% over 2019).</p>
+          <svg id="pso-chart" class="svg-box" viewBox="0 0 580 280" role="img" aria-label="NTA PSO Dublin annual boardings 2013 to 2025"></svg>
+          <div id="pso-ops-summary" class="small-text muted" style="margin-top: 0.55rem;"></div>
+        </div>
+
+        <div class="folio">
+          <h3 style="margin-top: 0; font-family: var(--font-serif); font-size: 1.2rem;">Cycling Counters (2019–2026) vs CSO Dublinbikes</h3>
+          <p class="small-text muted prose-measure">Index (2019 = 100): Grand Canal Grove Road (raw &amp; weather-adjusted), 5-site suburban/greenway panel (+16.6% over 2022), and CSO TOA08 Dublinbikes.</p>
+          <svg id="cycling-compare-chart" class="svg-box" viewBox="0 0 580 280" role="img" aria-label="Comparison of Grove Road counter, 5-site greenway panel, and Dublinbikes 2017 to 2026"></svg>
+          <p class="small-text muted prose-measure" style="margin: 0.55rem 0 0;">All counter series exclude calendar years with &lt;80% valid days; weather normalisation uses Dublin Airport daily rain, temperature, and wind controls.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Agreement & Divergence (Triangulation Matrix) -->
+    <section id="triangulation-section" class="section" aria-labelledby="triangulation-heading">
+      <div class="section-header">
+        <h2 id="triangulation-heading">Where Datasets Agree vs Diverge — and Why</h2>
+        <p>Directional matrix across counts, Census commutes, operator boardings, and household travel surveys. All relationships reported here are observational and descriptive, never causal.</p>
+      </div>
+
+      <div class="btn-row" id="tri-filter-btns" style="margin-bottom: 0.85rem;">
+        <button type="button" class="pill-btn" data-group="ALL" aria-pressed="true">All Modes</button>
+        <button type="button" class="pill-btn" data-group="Sustainable_All" aria-pressed="false">Sustainable Total</button>
+        <button type="button" class="pill-btn" data-group="Public_Transport" aria-pressed="false">Public Transport</button>
+        <button type="button" class="pill-btn" data-group="Cycling_and_Bikeshare" aria-pressed="false">Cycling &amp; Bikeshare</button>
+        <button type="button" class="pill-btn" data-group="Walking" aria-pressed="false">Walking</button>
+        <button type="button" class="pill-btn" data-group="Private_Car" aria-pressed="false">Private Car</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tri-table">
+          <thead>
+            <tr>
+              <th>Series</th>
+              <th>Area &amp; Window</th>
+              <th>2019 → 2022</th>
+              <th>2022 → Latest</th>
+              <th>Assessment &amp; Reason for Any Divergence</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Methods, Limits & Validation -->
+    <section id="methods-section" class="section" aria-labelledby="methods-heading">
+      <div class="section-header">
+        <h2 id="methods-heading">Methods, Limits &amp; External Validation (10/10 Anchors)</h2>
+        <p>Transparent accounting of area mismatches, denominator choices, suppression thresholds, and published external checks.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="folio">
+          <h3 style="margin-top: 0; font-family: var(--font-serif); font-size: 1.2rem;">Key Methodological Limits</h3>
+          <ul class="prose-measure" style="padding-left: 1.2rem; margin: 0;">
+            <li><strong>Study Area Mismatch (A1 vs A2 vs A3 vs A4):</strong> Canal Cordon captures AM-peak radial trips crossing Dublin's canals; County Dublin Census (A3) covers all 322 EDs including suburban orbital trips; NHTS (A4) surveys all-day, all-purpose trips.</li>
+            <li><strong>Denominator Sensitivity (WFH 9.4% in 2022):</strong> County Dublin's sustainable share among travellers rose <strong>47.5% → 50.5%</strong> (+3.1 pp, 2011–2022), whereas including WFH inside the denominator yields <strong>45.8%</strong> in 2022 because remote workers do not travel.</li>
+            <li><strong>Discrete Census Timing:</strong> Spatial ED choropleths cover three discrete snapshots (2011, 2016, 2022), capturing April 2022 post-COVID transition before 2023–2025 PT recovery.</li>
+            <li><strong>Non-Causal Inference:</strong> Corridors and socioeconomic predictors (population density, distance to city centre, transit supply, no-car households) show cross-sectional associations, not causal effects of specific infrastructure schemes.</li>
+            <li><strong>Disclosure Control:</strong> 35 of 5,076 Small Areas had &lt;50 travellers and were suppressed in sub-ED checks; 0 of 322 EDs fall below 50 travellers (minimum ED denominator exceeds 100).</li>
+          </ul>
+          <p class="small-text muted" style="margin-top: 0.85rem; margin-bottom: 0;">
+            Full peer-style manuscript &amp; 525-claim number trace in the parent repository (<span class="mono">paper/paper.pdf</span>, <span class="mono">paper/paper.md</span>, <span class="mono">outputs/number_trace.csv</span>); deployment guide: <a href="README.md">site/README.md</a>.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="margin-top: 0; font-family: var(--font-serif); font-size: 1.2rem;">External Validation Anchors</h3>
+          <div class="table-wrap" style="max-height: 350px;" tabindex="0" role="region" aria-label="External validation anchors table">
+            <table id="anchors-table">
+              <thead>
+                <tr>
+                  <th>Benchmark</th>
+                  <th>Published</th>
+                  <th>Extracted</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="data-footer" class="site-footer">
+    <div class="container">
+      <h2>Data Downloads &amp; Upstream Attributions</h2>
+      <p class="prose-measure">
+        All datasets loaded by this page are self-contained CSV/GeoJSON/JSON files derived solely from official open public data and reproduced offline without external APIs or trackers.
+      </p>
+      <div class="download-grid">
+        <a class="download-chip" href="data/dublin_eds.geojson" download>dublin_eds.geojson (322 EDs)</a>
+        <a class="download-chip" href="data/dublin_la_outlines.geojson" download>dublin_la_outlines.geojson (4 LAs)</a>
+        <a class="download-chip" href="data/dublin_ed_trends.csv" download>dublin_ed_trends.csv</a>
+        <a class="download-chip" href="data/cycle_counters.geojson" download>cycle_counters.geojson (7 Sites)</a>
+        <a class="download-chip" href="data/trends_and_meta.json" download>trends_and_meta.json</a>
+        <a class="download-chip" href="data/validation_anchors.csv" download>validation_anchors.csv</a>
+      </div>
+
+      <div id="attribution-list" class="small-text" style="margin-bottom: 1rem;"></div>
+
+      <p class="small-text" style="border-top: 1px solid rgba(228, 223, 211, 0.24); padding-top: 0.9rem; margin-bottom: 0;">
+        <strong>Licences:</strong> Site code (<span class="mono">index.html</span>, <span class="mono">style.css</span>, <span class="mono">app.js</span>, build scripts) is released under the <strong>MIT Licence</strong>.
+        Derived statistical datasets under <span class="mono">site/data/</span> are released under <strong>CC BY 4.0</strong> (reusing CSO, Tailte Éireann, NTA, Dublin City Council, Smart Dublin, and Met Éireann open data; no OpenStreetMap geometry is redistributed).
+        Mapping powered locally by vendored <strong>Leaflet 1.9.4</strong> (BSD-2-Clause, <a href="vendor/leaflet/LICENSE">licence</a>); self-hosted <strong>Newsreader</strong> &amp; <strong>IBM Plex</strong> typefaces under <a href="vendor/fonts/LICENSE">SIL Open Font Licence</a>.
+        Build date: <span id="build-date-label" class="mono"></span>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
